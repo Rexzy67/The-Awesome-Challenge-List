@@ -6,13 +6,15 @@
     "verifier": "verifier",
     "verification": "https://youtu.be/abcdefghijk",
     "percentToQualify": "100",
+    "verifierEnjoyment": 50.0,
     "password": "Uncopylocked",
     "records": [
             {
             "user": "victor",
             "link": "https://youtu.be/abcdefghijk",
             "percent": 100,
-            "hz": 60
+            "hz": 60,
+            "enjoyment": 50.0
             }
     ]
 }

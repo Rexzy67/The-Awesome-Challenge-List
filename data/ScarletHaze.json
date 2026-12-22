@@ -2,17 +2,21 @@
     "id": 134073513,
     "name": "Scarlet Haze",
     "author": "12blaze",
-    "creators": ["12blaze"],
+    "creators": [
+        "12blaze"
+    ],
     "verifier": "12blaze",
     "verification": "https://youtu.be/JZdZx-PJPr4",
     "percentToQualify": "51",
+    "verifierEnjoyment": 50.0,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/aZrJxWiJSl8",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 0.0
+        }
     ]
 }

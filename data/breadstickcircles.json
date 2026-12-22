@@ -2,23 +2,28 @@
     "id": 139865147,
     "name": "Breadstick Circles",
     "author": "12blaze",
-    "creators": ["12blaze"],
+    "creators": [
+        "12blaze"
+    ],
     "verifier": "12blaze",
     "verification": "https://youtu.be/5nUS8d3bVA8?si=okK6VlHeCJRVR10R",
     "percentToQualify": "100",
+    "verifierEnjoyment": 50.0,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "Rexzy",
             "link": "https://youtu.be/FN9DntRTnt0",
             "percent": 100,
-            "hz": 360
-            },
-            {
+            "hz": 360,
+            "enjoyment": 87.9
+        },
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/SoE0fug1rGQ",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 0.0
+        }
     ]
 }

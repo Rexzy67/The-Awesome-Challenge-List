@@ -2,17 +2,21 @@
     "id": 130425188,
     "name": "Abyss",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/SUCjIFDXGOo",
     "percentToQualify": "100",
+    "verifierEnjoyment": 83.9,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/4edDit3qnUI",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 60.0
+        }
     ]
 }

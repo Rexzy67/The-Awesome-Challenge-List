@@ -1,101 +1,41 @@
 :root {
     color-scheme: light;
-    --color-background: #eef5f8;
-    --color-on-background: #111827;
-    --color-background-hover: rgba(255, 255, 255, 0.58);
-    --color-on-background-hover: #0f172a;
-    --color-primary: #2563eb;
-    --color-primary-disabled: #b7c4d9;
-    --color-on-primary: white;
-    --color-secondary: #0e9f88;
-    --color-accent: #e75f76;
-    --color-warm: #e7b45b;
-    --color-border: rgba(27, 37, 52, 0.14);
-    --color-muted: #607086;
-    --color-surface: rgba(255, 255, 255, 0.48);
-    --color-surface-strong: rgba(255, 255, 255, 0.72);
-    --color-surface-muted: rgba(255, 255, 255, 0.28);
-    --color-error: #d72f48;
-    --color-on-error: white;
-    --glass-highlight: rgba(255, 255, 255, 0.9);
-    --glass-lowlight: rgba(20, 30, 45, 0.1);
-    --glass-border: 1px solid color-mix(in srgb, var(--glass-highlight) 52%, var(--color-border));
-    --gradient-page: linear-gradient(125deg, #f7fbff 0%, #e8f6ef 36%, #fff3ed 68%, #eef4ff 100%);
-    --gradient-header:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.16)),
-        linear-gradient(120deg, rgba(43, 94, 223, 0.72), rgba(7, 153, 134, 0.66) 52%, rgba(231, 95, 118, 0.68));
-    --gradient-primary: linear-gradient(135deg, #2563eb, #0e9f88);
-    --gradient-acrylic:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.34) 58%, rgba(255, 255, 255, 0.2)),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
-    --gradient-active:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 42%),
-        linear-gradient(135deg, rgba(37, 99, 235, 0.94), rgba(14, 159, 136, 0.9));
-    --gradient-danger:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 45%),
-        linear-gradient(135deg, var(--color-error), var(--color-accent));
-    --shadow-sm: 0 0.55rem 1.6rem rgba(29, 41, 57, 0.12);
-    --shadow-md: 0 1rem 3rem rgba(29, 41, 57, 0.18);
-    --shadow-glass:
-        inset 0 1px 0 rgba(255, 255, 255, 0.78),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.2),
-        0 1rem 2.5rem rgba(29, 41, 57, 0.14);
-    --shadow-inset:
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        inset 0 -1px 0 rgba(15, 23, 42, 0.06);
-    --focus-ring: rgba(14, 159, 136, 0.38);
-    --effect-acrylic: blur(26px) saturate(175%);
-    --radius-panel: 0.5rem;
-    --radius-control: 0.5rem;
+    --bg: #ffffff;
+    --bg-subtle: #f7f7f8;
+    --bg-hover: #efefef;
+    --bg-active: #e6effc;
+    --border: #e2e2e5;
+    --border-strong: #c8c8ce;
+    --text: #18181b;
+    --text-muted: #63636b;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-text: #ffffff;
+    --good: #15803d;
+    --good-bg: #eefaf1;
+    --bad: #dc2626;
+    --bad-bg: #fef2f2;
+    --radius: 6px;
 }
 
 main.dark,
 header.dark {
     color-scheme: dark;
-    --color-background: #091014;
-    --color-on-background: #f5f8fb;
-    --color-background-hover: rgba(255, 255, 255, 0.12);
-    --color-on-background-hover: #ffffff;
-    --color-primary: #8db4ff;
-    --color-primary-disabled: #27354c;
-    --color-on-primary: white;
-    --color-secondary: #65e5d1;
-    --color-accent: #ff8498;
-    --color-warm: #f3c874;
-    --color-border: rgba(230, 239, 255, 0.16);
-    --color-muted: #aebdca;
-    --color-surface: rgba(24, 33, 42, 0.5);
-    --color-surface-strong: rgba(30, 40, 51, 0.7);
-    --color-surface-muted: rgba(15, 23, 31, 0.34);
-    --color-error: #ff5a70;
-    --color-on-error: white;
-    --glass-highlight: rgba(255, 255, 255, 0.24);
-    --glass-lowlight: rgba(0, 0, 0, 0.42);
-    --glass-border: 1px solid color-mix(in srgb, var(--glass-highlight) 56%, var(--color-border));
-    --gradient-page: linear-gradient(130deg, #091014 0%, #10261f 38%, #2a1921 70%, #101a24 100%);
-    --gradient-header:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.02)),
-        linear-gradient(120deg, rgba(83, 124, 238, 0.58), rgba(17, 150, 132, 0.5) 52%, rgba(199, 74, 95, 0.5));
-    --gradient-primary: linear-gradient(135deg, #7fa9ff, #38d3bd);
-    --gradient-acrylic:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06) 56%, rgba(255, 255, 255, 0.03)),
-        linear-gradient(135deg, rgba(29, 40, 51, 0.7), rgba(15, 23, 31, 0.42));
-    --gradient-active:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 42%),
-        linear-gradient(135deg, rgba(96, 142, 240, 0.92), rgba(30, 184, 163, 0.84));
-    --gradient-danger:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 45%),
-        linear-gradient(135deg, var(--color-error), var(--color-accent));
-    --shadow-sm: 0 0.55rem 1.6rem rgba(0, 0, 0, 0.26);
-    --shadow-md: 0 1rem 3rem rgba(0, 0, 0, 0.38);
-    --shadow-glass:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-        0 1rem 2.75rem rgba(0, 0, 0, 0.34);
-    --shadow-inset:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.22);
-    --focus-ring: rgba(101, 229, 209, 0.42);
+    --bg: #141416;
+    --bg-subtle: #1b1b1f;
+    --bg-hover: #242429;
+    --bg-active: #1e293b;
+    --border: #2b2b31;
+    --border-strong: #3d3d46;
+    --text: #ececef;
+    --text-muted: #9898a3;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-text: #ffffff;
+    --good: #4ade80;
+    --good-bg: rgba(74, 222, 128, 0.12);
+    --bad: #f87171;
+    --bad-bg: rgba(248, 113, 113, 0.12);
 }
 
 html,
@@ -108,94 +48,46 @@ body {
     flex-direction: column;
     margin: 0;
     min-height: 100%;
-    background: var(--gradient-page);
-    color: var(--color-on-background);
-    text-rendering: optimizeLegibility;
+    background: var(--bg);
+    color: var(--text);
 }
 
 body:has(header.dark) {
-    background: #091014;
-}
-
-::selection {
-    background: color-mix(in srgb, var(--color-secondary) 32%, transparent);
-}
-
-header,
-main {
-    color: var(--color-on-background);
-    display: grid;
-    grid-template-columns: minmax(14rem, 1fr) minmax(0, 2fr) minmax(
-            14rem,
-            1fr
-        );
-    column-gap: 2rem;
-    min-width: 0;
+    background: #141416;
 }
 
 header {
     display: flex;
-    padding-inline: max(1rem, calc(25vw - 10rem));
-    min-height: 4.5rem;
-    background: var(--gradient-header);
-    color: var(--color-on-primary);
-    border-bottom: var(--glass-border);
-    box-shadow: var(--shadow-md);
-    -webkit-backdrop-filter: var(--effect-acrylic);
-    backdrop-filter: var(--effect-acrylic);
-    gap: 1rem 2rem;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 0 1.25rem;
+    min-height: 3.5rem;
+    background: var(--bg-subtle);
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 20;
-    overflow: hidden;
-}
-
-header::before,
-header::after {
-    content: "";
-    position: absolute;
-    pointer-events: none;
-}
-
-header::before {
-    inset: 0;
-    background:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.08) 36%, rgba(255, 255, 255, 0) 68%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0));
-    mix-blend-mode: screen;
-}
-
-header::after {
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-}
-
-header > * {
-    position: relative;
-    z-index: 1;
-}
-
-@media screen and (min-width: 1366px) {
-    header {
-        display: grid;
-        padding-inline: 0;
-    }
 }
 
 header .logo {
-    justify-self: end;
-    align-self: center;
     display: flex;
-    align-items: flex-end;
-    gap: 1rem;
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-shrink: 0;
 }
 
-header .logo h2,
+header .logo h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
 header .logo p {
-    text-shadow: 0 0.1rem 1rem rgba(0, 0, 0, 0.22);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
 }
 
 header .nav {
@@ -203,43 +95,15 @@ header .nav {
 }
 
 main {
-    background: var(--gradient-page);
+    background: var(--bg);
+    color: var(--text);
     height: 0;
     flex: 1;
     display: grid;
+    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr) minmax(16rem, 19rem);
     grid-template-rows: minmax(0, 1fr);
-    column-gap: 2rem;
-    position: relative;
-    isolation: isolate;
+    min-width: 0;
     overflow: hidden;
-}
-
-main::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.34), transparent 27%, rgba(255, 255, 255, 0.2) 52%, transparent 78%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 18%),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 8rem);
-    opacity: 0.74;
-}
-
-main.dark::before {
-    background:
-        linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 28%, rgba(101, 229, 209, 0.08) 53%, transparent 78%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 18%),
-        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 8rem);
-    opacity: 0.9;
-}
-
-main > div,
-main > section,
-main > p {
-    position: relative;
-    z-index: 1;
 }
 
 main > div {
@@ -251,15 +115,16 @@ main > div {
     display: flex;
     align-items: center;
     justify-content: center;
-    grid-column: span 3;
+    grid-column: 1 / -1;
     min-height: 16rem;
-    color: var(--color-muted);
+    color: var(--text-muted);
+    font-size: 0.9rem;
 }
 
 input[type="checkbox"] {
-    accent-color: var(--color-secondary);
-    height: 1.25rem;
-    width: 1.25rem;
+    accent-color: var(--accent);
+    height: 1rem;
+    width: 1rem;
     cursor: pointer;
     margin: 0;
 }
@@ -269,64 +134,53 @@ input[type="number"],
 select {
     width: 100%;
     min-width: 0;
-    border: var(--glass-border);
-    border-radius: var(--radius-control);
-    background: var(--gradient-acrylic);
-    color: var(--color-on-background);
-    padding: 0.75rem;
-    box-shadow: var(--shadow-inset);
-    -webkit-backdrop-filter: var(--effect-acrylic);
-    backdrop-filter: var(--effect-acrylic);
-    transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 140ms ease;
+    font-family: inherit;
+    font-size: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    padding: 0.45rem 0.6rem;
+}
+
+select option {
+    background: var(--bg);
+    color: var(--text);
 }
 
 input[type="search"]::placeholder,
 input[type="number"]::placeholder {
-    color: var(--color-muted);
+    color: var(--text-muted);
 }
 
 input[type="search"]:hover,
 input[type="number"]:hover,
 select:hover {
-    border-color: color-mix(in srgb, var(--color-secondary) 42%, var(--color-border));
-    box-shadow: var(--shadow-inset), 0 0.55rem 1.5rem rgba(29, 41, 57, 0.1);
+    border-color: var(--border-strong);
 }
 
 input[type="search"]:focus,
 input[type="number"]:focus,
 select:focus {
-    background: color-mix(in srgb, var(--color-surface-strong) 78%, transparent);
+    outline: 2px solid var(--accent);
+    outline-offset: -1px;
+    border-color: var(--accent);
 }
 
-input:focus-visible,
-select:focus-visible,
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid var(--focus-ring);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
 .no-results {
-    color: var(--color-muted);
-    padding: 1rem;
+    color: var(--text-muted);
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    font-size: 0.875rem;
 }
 
-@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    :root {
-        --color-surface: rgba(255, 255, 255, 0.82);
-        --color-surface-strong: rgba(255, 255, 255, 0.94);
-        --color-surface-muted: rgba(255, 255, 255, 0.7);
-    }
-
-    main.dark,
-    header.dark {
-        --color-surface: rgba(22, 30, 38, 0.92);
-        --color-surface-strong: rgba(28, 38, 48, 0.96);
-        --color-surface-muted: rgba(18, 25, 32, 0.88);
-    }
-}
-
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 960px) {
     html,
     body {
         height: auto;
@@ -339,13 +193,8 @@ a:focus-visible {
     header {
         flex-direction: column;
         align-items: stretch;
-        padding: 1rem;
-        position: relative;
-    }
-
-    header .logo {
-        justify-self: start;
-        align-self: start;
+        gap: 0.6rem;
+        padding: 0.75rem 1rem;
     }
 
     main {
@@ -357,9 +206,5 @@ a:focus-visible {
 
     main > div {
         overflow-y: visible;
-    }
-
-    .spinner {
-        min-height: 16rem;
     }
 }

@@ -2,11 +2,13 @@
     "id": 145223466,
     "name": "SDH - Super Duper Hard",
     "author": "S!n!ster",
-    "creators": ["S!n!ster"],
+    "creators": [
+        "S!n!ster"
+    ],
     "verifier": "zerobigcat",
     "verification": "https://youtu.be/o-9yYknIBZ8",
     "percentToQualify": "21",
+    "verifierEnjoyment": 90.0,
     "password": "Uncopylocked",
-    "records": [
-    ]
+    "records": []
 }

@@ -2,17 +2,28 @@
     "id": 150681225,
     "name": "The vacant stare.",
     "author": "MRCL",
-    "creators": ["MRCL"],
+    "creators": [
+        "MRCL"
+    ],
     "verifier": "MRCL",
     "verification": "https://youtu.be/hrWfq9c7b0c",
     "percentToQualify": "37",
+    "verifierEnjoyment": 13.6,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "Rexzy",
             "link": "https://youtu.be/hrWfq9c7b0c",
             "percent": 100,
-            "hz": 480
-            }
+            "hz": 480,
+            "enjoyment": 92.9
+        },
+        {
+            "user": "zerobigcat",
+            "link": "https://www.youtube.com/watch?v=MPRkpzLYFl8",
+            "percent": 100,
+            "hz": 360,
+            "enjoyment": 0.0
+        }
     ]
 }

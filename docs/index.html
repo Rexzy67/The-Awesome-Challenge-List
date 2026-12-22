@@ -6,12 +6,6 @@
         <title>TaCL Documentation</title>
 
         <link rel="icon" href="/list_icon.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@500;700&display=swap"
-            rel="stylesheet"
-        />
         <link rel="stylesheet" type="text/css" href="/css/reset.css" />
         <link rel="stylesheet" type="text/css" href="/css/typography.css" />
         <link rel="stylesheet" type="text/css" href="/css/main.css" />
@@ -22,7 +16,7 @@
         <header class="dark">
             <div class="logo">
                 <h2>TaCL</h2>
-                <p data-site-version>v2.01.5</p>
+                <p data-site-version>v2.02.1</p>
             </div>
             <nav class="nav">
                 <a class="nav__tab" href="/">
@@ -80,6 +74,7 @@
                     <nav class="docs-toc" aria-label="Documentation sections">
                         <a href="#using-the-list">Using the list</a>
                         <a href="#submitting-records">Submitting records</a>
+                        <a href="#enjoyment-ratings">Enjoyment ratings</a>
                         <a href="#roulette">Roulette</a>
                         <a href="#editing-data">Editing data</a>
                         <a href="#contact">Contact</a>
@@ -146,6 +141,14 @@
                                     Do not use secret routes, bug routes, or
                                     easy modes.
                                 </li>
+                                <li>
+                                    Include an enjoyment rating from
+                                    <span data-rule-enjoyment-min>0</span>&ndash;<span data-rule-enjoyment-max>100</span>
+                                    (decimals with <code>.</code> or
+                                    <code>,</code>, up to
+                                    <span data-rule-enjoyment-decimals>1</span>
+                                    decimal place).
+                                </li>
                             </ol>
                             <p class="doc-note">
                                 When a level falls to Legacy, records are
@@ -154,6 +157,46 @@
                                 hours after it falls off. After that, new
                                 records are closed.
                             </p>
+                        </section>
+
+                        <section class="doc-section" id="enjoyment-ratings">
+                            <h2>Enjoyment ratings</h2>
+                            <p>
+                                Every level displays a weighted enjoyment rating
+                                from 0.0 to 100.0 and can be sorted from highest
+                                to lowest or lowest to highest on the list page.
+                            </p>
+                            <ul>
+                                <li>
+                                    <strong>Weighting:</strong> 50% verifier
+                                    score + 50% average of completionists'
+                                    (100%) scores. Levels with no completions
+                                    yet use the verifier score.
+                                </li>
+                                <li>
+                                    <strong>List points impact:</strong> higher
+                                    enjoyment grants more points and lower
+                                    enjoyment grants fewer points (scaled
+                                    linearly by &plusmn;<span data-rule-enjoyment-modifier>25</span>%:
+                                    <code>0.75&times;</code> at 0.0,
+                                    <code>1.00&times;</code> at 50.0,
+                                    <code>1.25&times;</code> at 100.0).
+                                </li>
+                                <li>
+                                    <strong>Input format:</strong> numbers from
+                                    0 to 100 with up to 1 decimal place
+                                    (<code>.</code> or <code>,</code> allowed).
+                                </li>
+                                <li>
+                                    <strong>Legacy defaults:</strong> missing
+                                    ratings default to
+                                    <span data-rule-enjoyment-default>50.0</span>
+                                    (marked with <code>*</code>). Automated DM
+                                    prompts and the 2&ndash;3 hour response
+                                    window are handled outside this static
+                                    website.
+                                </li>
+                            </ul>
                         </section>
 
                         <section class="doc-section" id="roulette">
@@ -183,8 +226,9 @@
                                 Use <code>data/_example.json</code> as the shape
                                 for new challenge entries. Listed levels should
                                 include ID, name, author, creators, verifier,
-                                verification, percent to qualify, password, and
-                                records.
+                                verification, percent to qualify, optional
+                                <code>verifierEnjoyment</code>, password, and
+                                records (with optional <code>enjoyment</code>).
                             </p>
                             <h3>Editor metadata</h3>
                             <p>
@@ -225,6 +269,7 @@
         </main>
         <script type="module">
             import {
+                ENJOYMENT_RULES,
                 SITE_VERSION,
                 SUBMISSION_RULES,
             } from "/js/site-meta.js";
@@ -247,6 +292,16 @@
             fpsLimit.textContent = SUBMISSION_RULES.fpsLimit;
             legacyGraceHours.textContent =
                 SUBMISSION_RULES.legacyGraceHours;
+            document.querySelector("[data-rule-enjoyment-min]").textContent =
+                ENJOYMENT_RULES.minScore;
+            document.querySelector("[data-rule-enjoyment-max]").textContent =
+                ENJOYMENT_RULES.maxScore;
+            document.querySelector("[data-rule-enjoyment-decimals]").textContent =
+                ENJOYMENT_RULES.maxDecimals;
+            document.querySelector("[data-rule-enjoyment-modifier]").textContent =
+                Math.round(ENJOYMENT_RULES.maxPointModifier * 100);
+            document.querySelector("[data-rule-enjoyment-default]").textContent =
+                ENJOYMENT_RULES.defaultScore.toFixed(1);
 
             function renderTheme(dark) {
                 header.classList.toggle("dark", dark);

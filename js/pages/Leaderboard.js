@@ -39,7 +39,7 @@ export default {
                         <p class="type-label-md">{{ filteredLeaderboard.length }} of {{ leaderboard.length }} shown</p>
                     </form>
                     <table class="board" v-if="filteredLeaderboard.length > 0">
-                        <tr v-for="ientry in filteredLeaderboard" :key="ientry.user">
+                        <tr v-for="ientry in filteredLeaderboard" :key="ientry.user" :class="rankTier(rankFor(ientry))">
                             <td class="rank">
                                 <p class="type-label-lg">#{{ rankFor(ientry) }}</p>
                             </td>
@@ -162,6 +162,12 @@ export default {
         isUrl,
         rankFor(entry) {
             return this.leaderboard.findIndex((item) => item.user === entry.user) + 1;
+        },
+        rankTier(rank) {
+            if (rank === 1) return 'rank-gold';
+            if (rank === 2) return 'rank-silver';
+            if (rank === 3) return 'rank-bronze';
+            return '';
         },
     },
 };

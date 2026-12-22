@@ -2,17 +2,21 @@
     "id": 126933690,
     "name": "Diamond",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/NYWX8wJvedQ",
     "percentToQualify": "100",
+    "verifierEnjoyment": 66.8,
     "password": "Uncopylocked",
     "records": [
         {
             "user": "zerobigcat",
             "link": "https://youtu.be/pzJFx6nRJ5U",
             "percent": 100,
-            "hz": 240
+            "hz": 240,
+            "enjoyment": 50.0
         }
     ]
 }

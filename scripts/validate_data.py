@@ -23,6 +23,7 @@ YOUTUBE_RE = re.compile(
     re.IGNORECASE,
 )
 YOUTUBE_VIDEO_ID_RE = re.compile(r"^[A-Za-z0-9_-]{6,}$")
+ENJOYMENT_RE = re.compile(r"^\d{1,3}(?:[.,]\d)?$")
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -114,6 +115,29 @@ def validate_url(
             warnings.append(message)
 
 
+def validate_enjoyment(path: Path, field: str, value: Any) -> None:
+    if value is None:
+        return
+    if isinstance(value, bool):
+        errors.append(
+            f"{location(path)}: {field} must be a number from 0 to 100 with up to 1 decimal place."
+        )
+        return
+
+    raw = str(value).strip()
+    if not ENJOYMENT_RE.fullmatch(raw):
+        errors.append(
+            f"{location(path)}: {field} must be a number from 0 to 100 with up to 1 decimal place ('.' or ',')."
+        )
+        return
+
+    number = float(raw.replace(",", "."))
+    if number < 0 or number > 100:
+        errors.append(
+            f"{location(path)}: {field} must be between 0 and 100."
+        )
+
+
 def validate_record(path: Path, rank: int, record: Any, index: int) -> str | None:
     prefix = f"{location(path)}: records[{index}]"
     if not isinstance(record, dict):
@@ -139,6 +163,9 @@ def validate_record(path: Path, rank: int, record: Any, index: int) -> str | Non
 
     if "mobile" in record and not isinstance(record["mobile"], bool):
         errors.append(f"{prefix}.mobile must be true or false when present.")
+
+    if "enjoyment" in record:
+        validate_enjoyment(path, f"records[{index}].enjoyment", record["enjoyment"])
 
     return user.lower() if isinstance(user, str) else None
 
@@ -184,6 +211,9 @@ def validate_level(slug: str, rank: int) -> None:
     percent_to_qualify = as_number(level.get("percentToQualify"))
     if percent_to_qualify is None or percent_to_qualify <= 0 or percent_to_qualify > 100:
         errors.append(f"{location(path)}: percentToQualify must be from 1 to 100.")
+
+    if "verifierEnjoyment" in level:
+        validate_enjoyment(path, "verifierEnjoyment", level["verifierEnjoyment"])
 
     if "password" in level and not isinstance(level["password"], (str, int)):
         errors.append(f"{location(path)}: password must be a string or number.")

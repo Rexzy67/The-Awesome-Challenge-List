@@ -2,17 +2,21 @@
     "id": 125889696,
     "name": "BlueMoon",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/kn62WAEAg-o",
     "percentToQualify": "100",
+    "verifierEnjoyment": 90.1,
     "password": "Uncopylocked",
     "records": [
-             {
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/4F0gi4lPdKU",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 80.0
+        }
     ]
 }

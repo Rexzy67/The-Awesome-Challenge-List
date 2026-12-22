@@ -27,9 +27,15 @@ export function getYoutubeIdFromUrl(url) {
     }
 }
 
-export function embed(video) {
+export function embed(video, autoplay = false) {
     const id = getYoutubeIdFromUrl(video);
-    return id ? `https://www.youtube.com/embed/${id}` : '';
+    if (!id) {
+        return '';
+    }
+
+    return autoplay
+        ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+        : `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
 }
 
 export function isUrl(value) {

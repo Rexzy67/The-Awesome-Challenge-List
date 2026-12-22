@@ -1,4 +1,6 @@
-# The Awesome Challenge List
+<p align="center">
+  <img src="assets/banner.png" alt="The Awesome Challenge List" width="100%" />
+</p>
 
 The Awesome Challenge List, or TaCL, is a Geometry Dash challenge list website.
 It shows ranked challenges, accepted records, player leaderboard points, and a

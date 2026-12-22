@@ -2,17 +2,21 @@
     "id": 138381837,
     "name": "Reflect",
     "author": "MRCL",
-    "creators": ["MRCL"],
+    "creators": [
+        "MRCL"
+    ],
     "verifier": "zerobigcat",
     "verification": "https://youtu.be/RaHZ1gNWvFM",
     "percentToQualify": "31",
+    "verifierEnjoyment": 80.0,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "Rexzy",
             "link": "https://youtu.be/qdpWVTV7exA",
             "percent": 100,
-            "hz": 480
-            }
+            "hz": 480,
+            "enjoyment": 97.9
+        }
     ]
 }

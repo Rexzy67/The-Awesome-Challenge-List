@@ -2,23 +2,28 @@
     "id": 138782495,
     "name": "Fireflies",
     "author": "12blaze",
-    "creators": ["12blaze"],
+    "creators": [
+        "12blaze"
+    ],
     "verifier": "12blaze",
     "verification": "https://youtu.be/7oVbZJxJt3Q",
     "percentToQualify": "100",
+    "verifierEnjoyment": 50.0,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "Rexzy",
             "link": "https://youtu.be/H1Z-g7P75ak",
             "percent": 100,
-            "hz": 360
-            },
-            {
+            "hz": 360,
+            "enjoyment": 43.3
+        },
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/LdqzxMRdNZ4",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 50.0
+        }
     ]
 }

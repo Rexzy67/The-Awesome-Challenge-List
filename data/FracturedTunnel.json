@@ -2,17 +2,21 @@
     "id": 128356384,
     "name": "Fractured Tunnel",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/nAzwC_pFX5I",
     "percentToQualify": 100,
+    "verifierEnjoyment": 46.2,
     "password": "Uncopylocked",
     "records": [
         {
             "user": "zerobigcat",
             "link": "https://youtu.be/2JNGX0rbOJ0",
             "percent": 100,
-            "hz": 240
+            "hz": 240,
+            "enjoyment": 40.0
         }
     ]
 }

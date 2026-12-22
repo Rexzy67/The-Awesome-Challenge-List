@@ -1,36 +1,35 @@
 .btn {
-    border: 1px solid color-mix(in srgb, var(--color-secondary) 46%, var(--glass-highlight));
+    border: 1px solid transparent;
     cursor: pointer;
-    font: inherit;
-    padding: 0.9rem 1rem;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
     margin: 0;
-    background: var(--gradient-active);
-    color: var(--color-on-primary);
-    border-radius: var(--radius-control);
-    box-shadow: var(--shadow-inset), var(--shadow-sm);
-    -webkit-backdrop-filter: var(--effect-acrylic);
-    backdrop-filter: var(--effect-acrylic);
-    transition: transform 140ms ease, box-shadow 140ms ease, opacity 140ms ease, border-color 140ms ease, filter 140ms ease;
+    background: var(--accent);
+    color: var(--accent-text);
+    border-radius: var(--radius);
+}
+
+.btn .type-label-lg {
+    font-size: 0.875rem;
+    font-weight: 600;
 }
 
 .btn:disabled {
-    opacity: 0.52;
+    opacity: 0.45;
     cursor: not-allowed;
-    filter: saturate(0.75);
 }
 
-.btn:not(:disabled):hover:not(:active) {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-inset), var(--shadow-md);
-}
-
-.btn:not(:disabled):active {
-    transform: translateY(0);
-    box-shadow: var(--shadow-inset), var(--shadow-sm);
+.btn:not(:disabled):hover {
+    background: var(--accent-hover);
 }
 
 .btn.btn-danger {
-    background: var(--gradient-danger);
-    border-color: color-mix(in srgb, var(--color-error) 48%, var(--glass-highlight));
-    color: var(--color-on-error);
+    background: var(--bad);
+    color: #ffffff;
+}
+
+.btn.btn-danger:not(:disabled):hover {
+    filter: brightness(0.92);
 }

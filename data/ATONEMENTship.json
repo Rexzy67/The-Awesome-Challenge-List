@@ -2,17 +2,21 @@
     "id": 145695760,
     "name": "ATONEMENT Ship",
     "author": "MRCL",
-    "creators": ["MRCL"],
+    "creators": [
+        "MRCL"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/TC-fZMorRBs",
     "percentToQualify": "100",
+    "verifierEnjoyment": 85.4,
     "password": "Uncopylocked",
     "records": [
-           {
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/8HPDc2GcuR4",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 50.0
+        }
     ]
 }

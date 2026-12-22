@@ -2,11 +2,13 @@
     "id": 145976025,
     "name": "Zerobigcats Vengance",
     "author": "MRCL",
-    "creators": ["MRCL"],
+    "creators": [
+        "MRCL"
+    ],
     "verifier": "zerobigcat",
     "verification": "https://youtu.be/NUwDgycPAn0",
     "percentToQualify": "25",
+    "verifierEnjoyment": 70.0,
     "password": "Uncopylocked",
-    "records": [
-    ]
+    "records": []
 }

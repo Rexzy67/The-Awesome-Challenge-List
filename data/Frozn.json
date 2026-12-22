@@ -2,17 +2,21 @@
     "id": 127038230,
     "name": "Frozn",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/n42LY2rlgA4",
     "percentToQualify": "100",
+    "verifierEnjoyment": 9.3,
     "password": "Uncopylocked",
     "records": [
         {
             "user": "zerobigcat",
             "link": "https://youtu.be/NwFcxvR-UqE",
             "percent": 100,
-            "hz": 240
+            "hz": 240,
+            "enjoyment": 40.0
         }
     ]
 }

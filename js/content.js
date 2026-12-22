@@ -1,4 +1,4 @@
-import { round, score } from './score.js';
+import { calculateEnjoyment, parseEnjoyment, round, score } from './score.js';
 
 /**
  * Path to directory containing `_list.json` and all levels
@@ -6,19 +6,30 @@ import { round, score } from './score.js';
 const dir = '/data';
 
 function normalizeLevel(level, path) {
-    return {
+    const verifierEnjoyment = parseEnjoyment(level.verifierEnjoyment);
+    const records = Array.isArray(level.records)
+        ? level.records
+            .map((record) => ({
+                ...record,
+                percent: Number(record.percent),
+                hz: Number(record.hz),
+                enjoyment: parseEnjoyment(record.enjoyment),
+            }))
+            .sort((a, b) => b.percent - a.percent)
+        : [];
+    const normalized = {
         ...level,
         path,
         percentToQualify: Number(level.percentToQualify),
-        records: Array.isArray(level.records)
-            ? level.records
-                .map((record) => ({
-                    ...record,
-                    percent: Number(record.percent),
-                    hz: Number(record.hz),
-                }))
-                .sort((a, b) => b.percent - a.percent)
-            : [],
+        verifierEnjoyment,
+        records,
+    };
+    const enjoymentDetails = calculateEnjoyment(normalized);
+
+    return {
+        ...normalized,
+        enjoyment: enjoymentDetails.rating,
+        enjoymentDetails,
     };
 }
 
@@ -37,45 +48,68 @@ async function fetchJson(path) {
     return response.json();
 }
 
-export async function fetchList() {
-    try {
-        const list = await fetchJson(`${dir}/_list.json`);
-        if (!Array.isArray(list)) {
-            throw new Error("_list.json must contain an array.");
-        }
+let listCachePromise = null;
+let editorsCachePromise = null;
+let leaderboardCachePromise = null;
 
-        return await Promise.all(
-            list.map(async (path, rank) => {
-                try {
-                    const level = await fetchJson(`${dir}/${path}.json`);
-                    return [normalizeLevel(level, path), null];
-                } catch (error) {
-                    console.error(
-                        `Failed to load level #${rank + 1} ${path}.`,
-                        error,
-                    );
-                    return [null, path];
+export function fetchList() {
+    if (!listCachePromise) {
+        listCachePromise = (async () => {
+            try {
+                const list = await fetchJson(`${dir}/_list.json`);
+                if (!Array.isArray(list)) {
+                    throw new Error("_list.json must contain an array.");
                 }
-            }),
-        );
-    } catch (error) {
-        console.error(`Failed to load list.`, error);
-        return null;
+
+                return await Promise.all(
+                    list.map(async (path, rank) => {
+                        try {
+                            const level = await fetchJson(`${dir}/${path}.json`);
+                            return [normalizeLevel(level, path), null];
+                        } catch (error) {
+                            console.error(
+                                `Failed to load level #${rank + 1} ${path}.`,
+                                error,
+                            );
+                            return [null, path];
+                        }
+                    }),
+                );
+            } catch (error) {
+                console.error(`Failed to load list.`, error);
+                listCachePromise = null;
+                return null;
+            }
+        })();
     }
+
+    return listCachePromise;
 }
 
-export async function fetchEditors() {
-    try {
-        return await fetchJson(`${dir}/_editors.json`);
-    } catch (error) {
-        console.error(`Failed to load editors.`, error);
-        return null;
+export function fetchEditors() {
+    if (!editorsCachePromise) {
+        editorsCachePromise = fetchJson(`${dir}/_editors.json`).catch((error) => {
+            console.error(`Failed to load editors.`, error);
+            editorsCachePromise = null;
+            return null;
+        });
     }
+
+    return editorsCachePromise;
 }
 
-export async function fetchLeaderboard() {
+export function fetchLeaderboard() {
+    if (!leaderboardCachePromise) {
+        leaderboardCachePromise = buildLeaderboard();
+    }
+
+    return leaderboardCachePromise;
+}
+
+async function buildLeaderboard() {
     const list = await fetchList();
     if (!list) {
+        leaderboardCachePromise = null;
         return [[], ['_list']];
     }
 
@@ -98,7 +132,8 @@ export async function fetchLeaderboard() {
         verified.push({
             rank: rank + 1,
             level: level.name,
-            score: score(rank + 1, 100, level.percentToQualify),
+            score: score(rank + 1, 100, level.percentToQualify, level.enjoyment),
+            enjoyment: level.enjoyment,
             link: level.verification,
         });
 
@@ -115,7 +150,8 @@ export async function fetchLeaderboard() {
                 completed.push({
                     rank: rank + 1,
                     level: level.name,
-                    score: score(rank + 1, 100, level.percentToQualify),
+                    score: score(rank + 1, 100, level.percentToQualify, level.enjoyment),
+                    enjoyment: level.enjoyment,
                     link: record.link,
                 });
                 return;
@@ -125,7 +161,8 @@ export async function fetchLeaderboard() {
                 rank: rank + 1,
                 level: level.name,
                 percent: record.percent,
-                score: score(rank + 1, record.percent, level.percentToQualify),
+                score: score(rank + 1, record.percent, level.percentToQualify, level.enjoyment),
+                enjoyment: level.enjoyment,
                 link: record.link,
             });
         });

@@ -2,17 +2,21 @@
     "id": 128059793,
     "name": "Complier",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/Golzc8jbbfA",
     "percentToQualify": "100",
+    "verifierEnjoyment": 23.5,
     "password": "Uncopylocked",
     "records": [
         {
             "user": "zerobigcat",
             "link": "https://youtu.be/JFsuz9YAT5c",
             "percent": 100,
-            "hz": 240
+            "hz": 240,
+            "enjoyment": 35.0
         }
     ]
 }

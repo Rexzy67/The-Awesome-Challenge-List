@@ -2,17 +2,21 @@
     "id": 145787111,
     "name": "Twilight",
     "author": "Rexzy",
-    "creators": ["Rexzy"],
+    "creators": [
+        "Rexzy"
+    ],
     "verifier": "Rexzy",
     "verification": "https://youtu.be/b5YP1zbpgoo",
     "percentToQualify": "48",
+    "verifierEnjoyment": 87.4,
     "password": "Uncopylocked",
     "records": [
-            {
+        {
             "user": "zerobigcat",
             "link": "https://youtu.be/0Fi4BPJ_54c",
             "percent": 100,
-            "hz": 240
-            }
+            "hz": 240,
+            "enjoyment": 65.0
+        }
     ]
 }
