@@ -8,7 +8,7 @@
     "verifier": "zerobigcat",
     "verification": "https://youtu.be/RaHZ1gNWvFM",
     "percentToQualify": "31",
-    "verifierEnjoyment": 80.0,
+    "verifierEnjoyment": 80,
     "password": "Uncopylocked",
     "records": [
         {
@@ -17,6 +17,13 @@
             "percent": 100,
             "hz": 480,
             "enjoyment": 97.9
+        },
+        {
+            "user": "PommesKnacker00",
+            "link": "https://youtu.be/8PCujjjgEAQ",
+            "percent": 100,
+            "hz": 480,
+            "enjoyment": 85
         }
     ]
 }
