@@ -8,7 +8,7 @@
     "verifier": "12blaze",
     "verification": "https://youtu.be/JZdZx-PJPr4",
     "percentToQualify": "51",
-    "verifierEnjoyment": 50.0,
+    "verifierEnjoyment": 50,
     "password": "Uncopylocked",
     "records": [
         {
@@ -16,7 +16,14 @@
             "link": "https://youtu.be/aZrJxWiJSl8",
             "percent": 100,
             "hz": 240,
-            "enjoyment": 0.0
+            "enjoyment": 0
+        },
+        {
+            "user": "Rexzy",
+            "link": "https://youtu.be/WPIO3s0AI3A",
+            "percent": 60,
+            "hz": 480,
+            "enjoyment": 0
         }
     ]
 }
