@@ -8,7 +8,7 @@
     "verifier": "12blaze",
     "verification": "https://youtu.be/7oVbZJxJt3Q",
     "percentToQualify": "100",
-    "verifierEnjoyment": 50.0,
+    "verifierEnjoyment": 50,
     "password": "Uncopylocked",
     "records": [
         {
@@ -23,7 +23,14 @@
             "link": "https://youtu.be/LdqzxMRdNZ4",
             "percent": 100,
             "hz": 240,
-            "enjoyment": 50.0
+            "enjoyment": 50
+        },
+        {
+            "user": "PommesKnacker00",
+            "link": "https://youtu.be/QjA3AgARtmA",
+            "percent": 100,
+            "hz": 480,
+            "enjoyment": 25
         }
     ]
 }
