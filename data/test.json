@@ -1,0 +1,13 @@
+{
+    "id": 0,
+    "name": "test",
+    "author": "rexzy61",
+    "creators": [
+        "rexzy61"
+    ],
+    "verifier": "rexzy61",
+    "verification": "taclv2.vercel.app",
+    "percentToQualify": "100",
+    "password": "Uncopylocked",
+    "records": []
+}
