@@ -16,7 +16,14 @@
             "link": "https://youtu.be/2JNGX0rbOJ0",
             "percent": 100,
             "hz": 240,
-            "enjoyment": 40.0
+            "enjoyment": 40
+        },
+        {
+            "user": "PommesKnacker00",
+            "link": "https://youtu.be/5CyAiUDMZuA",
+            "percent": 100,
+            "hz": 480,
+            "enjoyment": 46
         }
     ]
 }
