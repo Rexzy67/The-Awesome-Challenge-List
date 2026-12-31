@@ -5,14 +5,14 @@
         "link": "https://github.com/Rexzy67"
     },
     {
-        "role": "admin",
-        "name": "Blaze",
-        "link": "https://guns.lol/twelvvblaze"
-    },
-    {
         "role": "dev",
         "name": "Rexzy",
         "link": "https://github.com/Rexzy67"
+    },
+    {
+        "role": "admin",
+        "name": "Blaze",
+        "link": "https://guns.lol/twelvvblaze"
     },
     {
         "role": "helper",
